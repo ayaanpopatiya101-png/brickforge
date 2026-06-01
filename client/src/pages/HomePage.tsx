@@ -4,11 +4,12 @@ import { FAMOUS_BUILDS, BUILD_CATEGORIES, FamousBuild } from '../lib/guideData';
 interface Props {
   onSelectBuild: (b: FamousBuild) => void;
   onFreeBuild: () => void;
+  onAIBuild: () => void;
   darkMode: boolean;
   toggleDark: () => void;
 }
 
-export default function HomePage({ onSelectBuild, onFreeBuild, darkMode, toggleDark }: Props) {
+export default function HomePage({ onSelectBuild, onFreeBuild, onAIBuild, darkMode, toggleDark }: Props) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [hoveredBuild, setHoveredBuild] = useState<string | null>(null);
 
@@ -34,6 +35,7 @@ export default function HomePage({ onSelectBuild, onFreeBuild, darkMode, toggleD
           <div style={{ flex: 1 }} />
           <a href="#guides" className="nav-link">Guides</a>
           <button onClick={onFreeBuild} className="nav-link" style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace" }}>Free Build</button>
+          <button onClick={onAIBuild} className="nav-link" style={{ background: 'var(--bf-yellow)', color: 'var(--bf-ink)', border: 'none', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, padding: '5px 12px', borderRadius: 2, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase' }}>⚡ AI Build</button>
           <a href="#about" className="nav-link">About</a>
           <button onClick={toggleDark} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--bf-cream)', fontSize: 16, paddingLeft: 8 }} title="Toggle dark mode">
             {darkMode ? '☀' : '◐'}
@@ -54,7 +56,7 @@ export default function HomePage({ onSelectBuild, onFreeBuild, darkMode, toggleD
                 at a Time.
               </h1>
               <p style={{ color: 'var(--bf-ink-muted)', fontSize: 16, lineHeight: 1.6, maxWidth: 420, marginBottom: 32 }}>
-                Step-by-step guides for 12 famous builds — from the Eiffel Tower to the Millennium Falcon. Or go rogue in the free-build sandbox with thousands of pieces.
+                Step-by-step guides for 12 famous builds. Go rogue in the free-build sandbox with thousands of pieces. Or let AI build anything you imagine in under 2 minutes.
               </p>
               <div style={{ display: 'flex', gap: 12 }}>
                 <button
@@ -68,6 +70,12 @@ export default function HomePage({ onSelectBuild, onFreeBuild, darkMode, toggleD
                   style={{ background: 'transparent', color: 'var(--bf-ink)', border: '2px solid var(--bf-ink)', padding: '13px 24px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer', borderRadius: 2 }}
                 >
                   Free Build
+                </button>
+                <button
+                  onClick={onAIBuild}
+                  style={{ background: 'var(--bf-ink)', color: 'var(--bf-yellow)', border: '2px solid var(--bf-ink)', padding: '13px 24px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer', borderRadius: 2 }}
+                >
+                  ⚡ AI Build
                 </button>
               </div>
             </div>

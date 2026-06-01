@@ -5,9 +5,10 @@ import { Toaster } from '@/components/ui/toaster';
 import HomePage from './pages/HomePage';
 import GuidePage from './pages/GuidePage';
 import FreeBuildPage from './pages/FreeBuildPage';
+import AIBuildPage from './pages/AIBuildPage';
 import type { FamousBuild } from './lib/guideData';
 
-export type AppView = 'home' | 'guide' | 'freebuild';
+export type AppView = 'home' | 'guide' | 'freebuild' | 'ai';
 
 export default function App() {
   const [view, setView] = useState<AppView>('home');
@@ -21,6 +22,7 @@ export default function App() {
 
   const goHome = () => setView('home');
   const goFreeBuild = () => setView('freebuild');
+  const goAIBuild = () => setView('ai');
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -29,6 +31,7 @@ export default function App() {
           <HomePage
             onSelectBuild={goToGuide}
             onFreeBuild={goFreeBuild}
+            onAIBuild={goAIBuild}
             darkMode={darkMode}
             toggleDark={() => setDarkMode(d => !d)}
           />
@@ -44,6 +47,13 @@ export default function App() {
         )}
         {view === 'freebuild' && (
           <FreeBuildPage
+            onBack={goHome}
+            darkMode={darkMode}
+            toggleDark={() => setDarkMode(d => !d)}
+          />
+        )}
+        {view === 'ai' && (
+          <AIBuildPage
             onBack={goHome}
             darkMode={darkMode}
             toggleDark={() => setDarkMode(d => !d)}
