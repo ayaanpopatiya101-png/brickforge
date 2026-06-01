@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* BrickForge — Bright, playful, Lego-inspired palette */
+    --background: 220 15% 12%;
+    --foreground: 45 20% 95%;
+    --card: 220 15% 16%;
+    --card-foreground: 45 20% 95%;
+    --popover: 220 15% 16%;
+    --popover-foreground: 45 20% 95%;
+    --primary: 38 100% 52%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 15% 22%;
+    --secondary-foreground: 45 20% 85%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 45 10% 55%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 220 15% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 20% 95%;
+    --border: 220 15% 25%;
+    --input: 220 15% 22%;
+    --ring: 38 100% 52%;
+    --radius: 0.75rem;
+
+    /* Custom BrickForge tokens */
+    --bf-yellow: #FFC107;
+    --bf-red: #E53935;
+    --bf-blue: #1E88E5;
+    --bf-green: #43A047;
+    --bf-orange: #FB8C00;
+    --bf-purple: #8E24AA;
+    --bf-white: #F5F5F5;
+    --bf-black: #212121;
+    --bf-gray: #9E9E9E;
+    --bf-dark-gray: #424242;
+    --bf-teal: #00ACC1;
+    --bf-lime: #C0CA33;
+    --bf-pink: #E91E63;
+    --bf-brown: #795548;
+    --bf-sand: #D4A853;
+
+    --font-display: 'Chillax', 'Comic Sans MS', cursive, sans-serif;
+    --font-body: 'Satoshi', 'Inter', sans-serif;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Brick stud texture */
+.brick-stud {
+  background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.3) 0%, transparent 60%);
+}
+
+/* Glow effects */
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.4);
+}
+.glow-blue {
+  box-shadow: 0 0 20px rgba(30, 136, 229, 0.4);
+}
+
+/* Fun button pulse */
+@keyframes pulse-fun {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+.animate-pulse-fun {
+  animation: pulse-fun 2s ease-in-out infinite;
+}
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+.tooltip:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Three.js canvas */
+canvas {
+  outline: none;
+}
+
+/* Category badge */
+.category-badge {
+  background: linear-gradient(135deg, var(--bf-yellow), var(--bf-orange));
+  color: #000;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+/* Brick card hover effect */
+.brick-card {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.brick-card:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+.brick-card:active {
+  transform: scale(0.97);
+}
+
+/* Panel glass morphism */
+.panel-glass {
+  background: rgba(30, 35, 50, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Active color swatch */
+.color-swatch.active {
+  outline: 3px solid var(--bf-yellow);
+  outline-offset: 2px;
+}
+
+/* Selected piece indicator */
+.piece-selected {
+  outline: 2px solid var(--bf-yellow);
+  outline-offset: 2px;
+  background: rgba(255, 193, 7, 0.15);
+}
+
+/* Fun gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--bf-yellow) 0%, var(--bf-orange) 50%, var(--bf-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Challenge timer glow */
+.timer-critical {
+  color: var(--bf-red);
+  animation: pulse-fun 0.5s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(229, 57, 53, 0.6);
+}
