@@ -1,22 +1,56 @@
-import { Router, Route, Switch } from 'wouter';
-import { useHashLocation } from 'wouter/use-hash-location';
+import { useState } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './lib/queryClient';
 import { Toaster } from '@/components/ui/toaster';
-import BuilderPage from './pages/BuilderPage';
+import HomePage from './pages/HomePage';
+import GuidePage from './pages/GuidePage';
+import FreeBuildPage from './pages/FreeBuildPage';
+import type { FamousBuild } from './lib/guideData';
 
-function App() {
+export type AppView = 'home' | 'guide' | 'freebuild';
+
+export default function App() {
+  const [view, setView] = useState<AppView>('home');
+  const [activeBuild, setActiveBuild] = useState<FamousBuild | null>(null);
+  const [darkMode, setDarkMode] = useState(false);
+
+  const goToGuide = (build: FamousBuild) => {
+    setActiveBuild(build);
+    setView('guide');
+  };
+
+  const goHome = () => setView('home');
+  const goFreeBuild = () => setView('freebuild');
+
   return (
     <QueryClientProvider client={queryClient}>
-      <Router hook={useHashLocation}>
-        <Switch>
-          <Route path="/" component={BuilderPage} />
-          <Route path="/build" component={BuilderPage} />
-        </Switch>
-      </Router>
+      <div className={darkMode ? 'dark' : ''} style={{ minHeight: '100vh' }}>
+        {view === 'home' && (
+          <HomePage
+            onSelectBuild={goToGuide}
+            onFreeBuild={goFreeBuild}
+            darkMode={darkMode}
+            toggleDark={() => setDarkMode(d => !d)}
+          />
+        )}
+        {view === 'guide' && activeBuild && (
+          <GuidePage
+            build={activeBuild}
+            onBack={goHome}
+            onFreeBuild={goFreeBuild}
+            darkMode={darkMode}
+            toggleDark={() => setDarkMode(d => !d)}
+          />
+        )}
+        {view === 'freebuild' && (
+          <FreeBuildPage
+            onBack={goHome}
+            darkMode={darkMode}
+            toggleDark={() => setDarkMode(d => !d)}
+          />
+        )}
+      </div>
       <Toaster />
     </QueryClientProvider>
   );
 }
-
-export default App;

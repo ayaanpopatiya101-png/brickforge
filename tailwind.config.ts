@@ -42,8 +42,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["Satoshi", "Inter", "sans-serif"],
-        display: ["Chillax", "Satoshi", "sans-serif"],
+        sans: ["Satoshi", "Helvetica Neue", "sans-serif"],
+        display: ["Cabinet Grotesk", "Helvetica Neue", "sans-serif"],
+        mono: ["JetBrains Mono", "Courier New", "monospace"],
       },
     },
   },
