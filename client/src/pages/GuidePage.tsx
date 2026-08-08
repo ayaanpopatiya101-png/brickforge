@@ -413,7 +413,11 @@ function buildStepPreview(scene: THREE.Scene, build: FamousBuild, stepIndex: num
         const studGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.12, 8);
         const stud = new THREE.Mesh(studGeo, new THREE.MeshPhongMaterial({ color: col.clone().multiplyScalar(0.85) }));
         stud.position.copy(mesh.position);
-        stud.position.y += geo.parameters?.height ? geo.parameters.height / 2 + 0.06 : 0.5;
+        geo.computeBoundingBox();
+        const geometryHeight = geo.boundingBox
+          ? geo.boundingBox.max.y - geo.boundingBox.min.y
+          : 0.88;
+        stud.position.y += geometryHeight / 2 + 0.06;
         group.add(stud);
       }
     });
